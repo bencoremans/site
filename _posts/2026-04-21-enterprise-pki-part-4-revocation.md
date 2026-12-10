@@ -1,14 +1,14 @@
 ---
-layout: post
+layout: series-post
 title: "CRL & OCSP: Revocation That Actually Works"
-date: 2026-04-10
+description: "Design and monitor CRL and OCSP infrastructure that keeps certificate validation working in production."
+date: 2026-04-21
+series: enterprise-pki
+series_part: 4
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, enterprise, certificate-authority]
 author: Ben Coremans
-published: false
 ---
-
-# CRL & OCSP: Revocation That Actually Works
 
 You can build a perfect hierarchy. Pick the right algorithms. Harden every template. And then your CRL expires on a Saturday night and nobody notices until Monday morning when VPN authentication stops working for 3,000 users.
 
@@ -326,11 +326,6 @@ Build this monitoring before you go to production. Not after. A CRL expiry at 2 
 ## What's Next
 
 Part 5 covers TameMyCerts, the policy module that fills the gaps ADCS leaves open. Per-template CDP and AIA configuration. Subject name validation. Key algorithm enforcement. The operational hardening layer that turns a default ADCS installation into something you can trust in production.
-
----
-
-**Previous in series:** Part 3 - Cryptography in 2026: Choosing Algorithms for Enterprise PKI
-**Next in series:** Part 5 - TameMyCerts: The Policy Module ADCS Should Have Had
 
 ---
 

@@ -1,14 +1,14 @@
 ---
-layout: post
+layout: series-post
 title: "Templates: The Configuration That Defines Your Security Posture"
-date: 2026-04-14
+description: "Design certificate templates with least-privilege enrollment, validated identities, and policy enforcement."
+date: 2026-04-28
+series: enterprise-pki
+series_part: 5
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, enterprise, certificate-authority]
 author: Ben Coremans
-published: false
 ---
-
-# Templates: The Configuration That Defines Your Security Posture
 
 Certificate templates are where PKI theory meets reality. Everything you planned in Part 2, every algorithm you chose in Part 3, every revocation strategy from Part 4, it all flows through templates. A well-designed template enforces your security policy automatically. A poorly designed one hands domain admin to the first attacker who finds it.
 
@@ -34,7 +34,7 @@ The first step after installing any Enterprise CA: do not publish any default te
 
 Even if you follow this advice, other role installations can undo your work. The NDES installer is the worst offender. When you install the Network Device Enrollment Service using the standard configuration wizard (`Install-AdcsNetworkDeviceEnrollmentService`), it automatically publishes two V1 templates on the CA: **CEPEncryption** and **Exchange Enrollment Agent (Offline Request)**. You do not get to choose. The installer requires Enterprise Admin rights, uses ancient user-based templates instead of machine templates, and may restart the CA service during installation.
 
-The correct approach is to bypass the wizard entirely: install the NDES binaries without running the configuration cmdlet, create your own V2 machine-based RA templates, and configure NDES manually via the registry. Uwe Gradenegger documented this method in detail, and I have written a separate series on NDES deployment that covers the full process. The point for this article: be aware that role installations can silently publish V1 templates on your CA, even after you have cleaned them up.
+The correct approach is to bypass the wizard entirely: install the NDES binaries without running the configuration cmdlet, create your own V2 machine-based RA templates, and configure NDES manually via the registry. Uwe Gradenegger documented this method in detail, and my [companion series on NDES deployment]({% post_url 2026-05-05-dont-use-the-default-ndes-installer %}) covers the process. The point for this article: be aware that role installations can silently publish V1 templates on your CA, even after you have cleaned them up.
 - Uwe Gradenegger (Sleepw4lker): [Blog](https://www.gradenegger.eu/en/) - comprehensive ADCS and PKI reference
 
 ## Template Versioning: V1, V2, V3, V4
@@ -59,7 +59,7 @@ How the subject name ends up in a certificate is the single most important secur
 
 **Supply in the request.** The requester specifies the Subject DN and SAN in the CSR. The CA accepts whatever the requester sends. This is necessary for web server certificates (the requester knows the server's FQDN) and for certificates issued to non-domain systems.
 
-The danger is "Supply in the request" combined with enrollment permissions that are too broad. This is ESC1: if a template allows requesters to specify the SAN, and any domain user can enroll, an attacker can request a certificate with a domain admin's UPN in the SAN. That certificate authenticates as the domain admin.
+Templates that let requesters supply a SAN need strict identity validation and restricted enrollment permissions. Otherwise, templates used for authentication can allow certificates to be issued for identities the requester does not control (ESC1).
 
 The native ADCS mitigation is CA Manager approval: require manual approval for templates that allow supply-in-request with authentication EKUs. But CA Manager approval does not scale. If you issue hundreds of web server certificates per month, manual approval becomes a bottleneck that people route around.
 
@@ -85,7 +85,7 @@ Better yet, TameMyCerts solves the original problem that drives administrators t
 
 ### ESC15: Application Policies Injection
 
-This is the newest attack vector, disclosed by TrustedSec in 2024. V1 templates do not filter the Application Policies certificate extension in requests. An attacker can submit a request against a V1 "Webserver" template and inject "Client Authentication" in the Application Policies extension. The issued certificate then contains both Server Authentication (from the template EKU) and Client Authentication (from the injected Application Policies), enabling authentication attacks.
+V1 templates do not filter the Application Policies certificate extension in requests. The resulting certificates can carry authentication capabilities beyond what the template intends. This vulnerability was disclosed in 2024.
 
 TameMyCerts filters Application Policies extensions in certificate requests, preventing this injection regardless of template version.
 
@@ -226,16 +226,8 @@ Think of it as defense in depth: hard restrictions in the CA certificate, soft r
 - Uwe Gradenegger (Sleepw4lker): [TameMyCerts ESC1 prevention](https://www.gradenegger.eu/en/how-tamemycerts-can-reduce-severity-of-attacks-against-the-esc1-attack-vector/)
 - Uwe Gradenegger (Sleepw4lker): [TameMyCerts SAN auto-construction (RFC 2818)](https://www.gradenegger.eu/en/how-tamemycerts-can-repair-incoming-certificate-requests-to-make-them-rfc-compliant-uc-supplement-dns/)
 - Uwe Gradenegger (Sleepw4lker): [ESC15 vulnerability and countermeasures](https://www.gradenegger.eu/en/new-security-vulnerability-discovered-in-active-directory-certificate-services-and-easy-to-implement-countermeasures/)
-- Uwe Gradenegger (Sleepw4lker): [EDITF_ATTRIBUTESUBJECTALTNAME2 forest compromise](https://www.gradenegger.eu/en/take-over-the-active-directory-overall-structure-with-the-flag-editf_attributesubjectaltname2/)
 - Uwe Gradenegger (Sleepw4lker): [Key algorithm not checked by policy module](https://www.gradenegger.eu/en/key-algorithm-is-not-checked-by-the-policy-module/)
 - Uwe Gradenegger (Sleepw4lker): [Template generations/versions](https://www.gradenegger.eu/en/description-of-the-generations-of-certificate-templates/)
-- SpecterOps: [Certified Pre-Owned](https://posts.specterops.io/certified-pre-owned-d95910965cd2) (ESC1-ESC8)
-- TrustedSec: [EKUwu - ESC15](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - Uwe Gradenegger (Sleepw4lker), TameMyCerts: [Documentation](https://docs.tamemycerts.com/)
 - Uwe Gradenegger (Sleepw4lker), TameMyCerts: [GitHub](https://github.com/Sleepw4lker/TameMyCerts)
 - Microsoft: [KB5014754 - Certificate-based authentication changes](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
-
----
-
-**Previous in series:** Part 4 - Revocation
-**Next in series:** Part 6 - Automation

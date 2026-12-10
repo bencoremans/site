@@ -1,0 +1,35 @@
+---
+layout: post
+---
+{{ content }}
+
+{% assign series = site.data.blog_series | where: 'id', page.series | first %}
+{% assign series_posts = site.posts | where: 'series', page.series | sort: 'series_part' %}
+{% if series %}
+  <nav aria-label="Series navigation">
+    <p>
+      <a href="{{ '/blog/' | relative_url }}#{{ series.id }}">{{ series.title | escape }}</a>
+      · Part {{ page.series_part }} of {{ series_posts.size }}
+    </p>
+    <ul>
+      {% for post in series_posts %}
+        {% if post.url == page.url %}
+          {% assign previous_post = nil %}
+          {% if forloop.first == false %}
+            {% assign previous_index = forloop.index0 | minus: 1 %}
+            {% assign previous_post = series_posts[previous_index] %}
+          {% endif %}
+          {% assign next_index = forloop.index0 | plus: 1 %}
+          {% assign next_post = series_posts[next_index] %}
+          {% if previous_post %}
+            <li>Previous: <a href="{{ previous_post.url | relative_url }}" rel="prev">{{ previous_post.title | escape }}</a></li>
+          {% endif %}
+          {% if next_post %}
+            <li>Next: <a href="{{ next_post.url | relative_url }}" rel="next">{{ next_post.title | escape }}</a></li>
+          {% endif %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

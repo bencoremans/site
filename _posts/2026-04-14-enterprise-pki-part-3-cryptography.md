@@ -1,14 +1,14 @@
 ---
-layout: post
+layout: series-post
 title: "Cryptography in 2026: Choosing Algorithms for Enterprise PKI"
-date: 2026-04-15
+description: "Choose algorithms and providers for enterprise PKI while balancing compatibility and post-quantum migration."
+date: 2026-04-14
+series: enterprise-pki
+series_part: 3
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, cryptography, RSA, ECC, PQC, SHA-256, TameMyCerts, post-quantum, CNG, CSP]
 author: Ben Coremans
-published: false
 ---
-
-# Cryptography in 2026: Choosing Algorithms for Enterprise PKI
 
 Every PKI deployment starts with the same set of questions. RSA or ECC? SHA-256 or SHA-384? What about post-quantum? Is PKCS#1 v1.5 still acceptable, or should I enable the "more secure" option?
 
@@ -84,7 +84,7 @@ In your `CAPolicy.inf`, there is a setting called `AlternateSignatureAlgorithm`.
 
 The standard advice is to use the newer version because it addresses the Bleichenbacher attack. This is technically correct and practically misleading.
 
-The Bleichenbacher attack exploits vulnerabilities in RSA PKCS#1 v1.5 signature padding. It is a real attack with real CVEs. However, and this is the part that gets overlooked: the Bleichenbacher attack works against TLS handshakes, specifically the RSA key exchange step in TLS 1.2 and earlier. It does not work against certificate signatures.
+The Bleichenbacher attack targets RSAES-PKCS1-v1_5 encryption padding, described in [RFC 8017, section 7.2](https://www.rfc-editor.org/rfc/rfc8017#section-7.2). It is a real attack with real CVEs. However, and this is the part that gets overlooked: the Bleichenbacher attack works against TLS handshakes, specifically the RSA key exchange step in TLS 1.2 and earlier. It does not work against certificate signatures.
 
 A certificate is a signed data structure. The signature is verified but not used in a way that exposes the padding oracle that Bleichenbacher requires. The threat model that motivates PKCS#1 v2.1 does not apply to certificate issuance.
 
@@ -244,8 +244,3 @@ Part 4 covers revocation. CRL vs OCSP, when each makes sense, and how to configu
 - CISA: [Post-Quantum Cryptography Initiative](https://www.cisa.gov/quantum)
 - NSA: [CNSA 2.0 / CNSSP-15](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF) (September 2022)
 - Microsoft: [Post-Quantum Cryptography APIs Now Generally Available](https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093) (November 2025)
-
----
-
-**Previous in series:** Part 2 - Hierarchy & Planning: The Decisions That Define Your PKI  
-**Next in series:** Part 4 - Revocation
