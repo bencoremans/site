@@ -10,7 +10,7 @@ tags: [ADCS, PKI, NDES, SCEP, HSM, Kerberos, gMSA]
 author: Ben Coremans
 ---
 
-I once demonstrated how an unhardened Network Device Enrollment Service (NDES) could issue a certificate for an identity the requester did not control. Missing challenge validation, weak template settings, and unchecked subject names each contributed to the risk.
+I once gave a live demo in front of a room full of security engineers. The demo showed how an unhardened Network Device Enrollment Service (NDES) could issue a certificate for an identity the requester did not control. Missing challenge validation, weak template settings, and unchecked subject names each contributed to the risk.
 
 But security is only half the story. The other half is operational reality.
 
