@@ -84,7 +84,7 @@ In your `CAPolicy.inf`, there is a setting called `AlternateSignatureAlgorithm`.
 
 The standard advice is to use the newer version because it addresses the Bleichenbacher attack. This is technically correct and practically misleading.
 
-The Bleichenbacher attack exploits vulnerabilities in RSA PKCS#1 v1.5 signature padding. It is a real attack with real CVEs. However, and this is the part that gets overlooked: the Bleichenbacher attack works against TLS handshakes, specifically the RSA key exchange step in TLS 1.2 and earlier. It does not work against certificate signatures.
+The Bleichenbacher attack targets RSAES-PKCS1-v1_5 encryption padding, described in [RFC 8017, section 7.2](https://www.rfc-editor.org/rfc/rfc8017#section-7.2). It is a real attack with real CVEs. However, and this is the part that gets overlooked: the Bleichenbacher attack works against TLS handshakes, specifically the RSA key exchange step in TLS 1.2 and earlier. It does not work against certificate signatures.
 
 A certificate is a signed data structure. The signature is verified but not used in a way that exposes the padding oracle that Bleichenbacher requires. The threat model that motivates PKCS#1 v2.1 does not apply to certificate issuance.
 
