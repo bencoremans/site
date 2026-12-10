@@ -10,7 +10,9 @@ tags: [ADCS, PKI, NDES, SCEP, HSM, Kerberos, gMSA]
 author: Ben Coremans
 ---
 
-I once gave a live demo in front of a room full of security engineers. The demo showed how an unhardened Network Device Enrollment Service (NDES) could issue a certificate for an identity the requester did not control. Missing challenge validation, weak template settings, and unchecked subject names each contributed to the risk.
+I once gave a live demo in front of a room full of security engineers. Starting with nothing but network access to an unhardened NDES server (the Active Directory Certificate Services (ADCS) role for SCEP enrollment), I submitted a SCEP request with a Domain Admin UPN in the Subject Alternative Name. No credentials, no exploit - just a simple SCEP client. The CA issued the certificate without hesitation. Using Invoke-RunAsWithCert I authenticated as Domain Admin via PKINIT directly from the client. No smart card reader needed. The room went quiet.
+
+That attack was possible because of a chain of defaults: no challenge password validation, a weak device template, no SAN validation, and no policy module. Every hardening step in this article breaks part of that chain.
 
 But security is only half the story. The other half is operational reality.
 
