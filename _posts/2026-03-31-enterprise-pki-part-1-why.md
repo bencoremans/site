@@ -1,14 +1,15 @@
 ---
-layout: post
+layout: series-post
 title: "What I Learned Running Enterprise PKI"
+description: "Lessons from running certificate infrastructure across organizational boundaries, and a preview of the series."
 date: 2026-03-31
+series: enterprise-pki
+series_part: 1
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, enterprise, certificate-authority]
 author: Ben Coremans
 published: true
 ---
-
-# What I Learned Running Enterprise PKI
 
 I've run enterprise Public Key Infrastructure in production for over ten years. A multi-tenant environment. Multiple organizational boundaries. Real compliance requirements. This is the kind of setup where mistakes are expensive and downtime is not an option.
 
@@ -157,6 +158,5 @@ If you're responsible for enterprise PKI in 2026, follow along. Part 2 drops nex
 
 ---
 
-**Next in series:** Part 2 - Hierarchy & Planning
 **Publication schedule:** Weekly on LinkedIn
 **Feedback:** Comments on LinkedIn, GitHub issues for technical questions

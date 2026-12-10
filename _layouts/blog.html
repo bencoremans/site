@@ -1,0 +1,22 @@
+---
+layout: page
+---
+{% for series in site.data.blog_series %}
+  {% assign posts = site.posts | where: 'series', series.id | sort: 'series_part' %}
+  {% if posts.size > 0 %}
+    <section aria-labelledby="{{ series.id }}">
+      <h2 id="{{ series.id }}">{{ series.title | escape }}</h2>
+      {% include blog-post-list.html posts=posts %}
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% assign standalone_posts = site.posts | where_exp: 'post', 'post.series == nil' %}
+{% if standalone_posts.size > 0 %}
+  <section aria-labelledby="standalone-articles">
+    <h2 id="standalone-articles">Standalone articles</h2>
+    {% include blog-post-list.html posts=standalone_posts %}
+  </section>
+{% endif %}
+
+<p class="rss-subscribe">Subscribe <a href="{{ '/feed.xml' | relative_url }}">via RSS</a></p>

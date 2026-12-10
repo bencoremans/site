@@ -1,14 +1,15 @@
 ---
-layout: post
+layout: series-post
 title: "Hierarchy & Planning: The Decisions That Define Your PKI"
+description: "Plan your CA hierarchy, security constraints, certificate lifetimes, and recovery before installing AD CS."
 date: 2026-04-08 10:00:00 +0200
+series: enterprise-pki
+series_part: 2
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, enterprise, certificate-authority, planning, HSM, constraints]
 author: Ben Coremans
 published: true
 ---
-
-# Hierarchy & Planning: The Decisions That Define Your PKI
 
 Planning a PKI is not like planning a file server. Get this wrong and you're stuck with your choices for 10-15 years. Change your mind later? You get to rebuild the entire thing from scratch and touch every single device that trusts your Root CA.
 
@@ -521,11 +522,6 @@ Get them right now. Because there is no undo button.
 Part 3 covers cryptography choices. RSA 4096 vs ECC. SHA-256 vs SHA-384. PKCS#1 v2.1 signature algorithms. Post-quantum readiness. Key lengths that matter and the ones that don't.
 
 You have planned your hierarchy. Now you need to choose the algorithms that will secure it for the next decade.
-
----
-
-**Next in series:** Part 3 - Cryptography in 2026
-**Previous in series:** Part 1 - What I Learned Running Enterprise PKI
 
 ---
 
