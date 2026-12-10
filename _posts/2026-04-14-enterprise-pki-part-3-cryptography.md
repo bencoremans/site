@@ -1,14 +1,14 @@
 ---
-layout: post
+layout: series-post
 title: "Cryptography in 2026: Choosing Algorithms for Enterprise PKI"
-date: 2026-04-15
+description: "Choose algorithms and providers for enterprise PKI while balancing compatibility and post-quantum migration."
+date: 2026-04-14
+series: enterprise-pki
+series_part: 3
 categories: [pki, adcs, security]
 tags: [ADCS, PKI, cryptography, RSA, ECC, PQC, SHA-256, TameMyCerts, post-quantum, CNG, CSP]
 author: Ben Coremans
-published: false
 ---
-
-# Cryptography in 2026: Choosing Algorithms for Enterprise PKI
 
 Every PKI deployment starts with the same set of questions. RSA or ECC? SHA-256 or SHA-384? What about post-quantum? Is PKCS#1 v1.5 still acceptable, or should I enable the "more secure" option?
 
@@ -244,8 +244,3 @@ Part 4 covers revocation. CRL vs OCSP, when each makes sense, and how to configu
 - CISA: [Post-Quantum Cryptography Initiative](https://www.cisa.gov/quantum)
 - NSA: [CNSA 2.0 / CNSSP-15](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF) (September 2022)
 - Microsoft: [Post-Quantum Cryptography APIs Now Generally Available](https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093) (November 2025)
-
----
-
-**Previous in series:** Part 2 - Hierarchy & Planning: The Decisions That Define Your PKI  
-**Next in series:** Part 4 - Revocation

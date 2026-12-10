@@ -1,6 +1,12 @@
 ---
 layout: page
 ---
+{% assign enterprise_posts = site.posts | where: 'series', 'enterprise-pki' | sort: 'series_part' %}
+{% assign first_post = enterprise_posts | first %}
+{% if first_post %}
+  <p>Start here. <a href="{{ first_post.url | relative_url }}">{{ first_post.title | escape }}</a></p>
+{% endif %}
+
 {% for series in site.data.blog_series %}
   {% assign posts = site.posts | where: 'series', series.id | sort: 'series_part' %}
   {% if posts.size > 0 %}
